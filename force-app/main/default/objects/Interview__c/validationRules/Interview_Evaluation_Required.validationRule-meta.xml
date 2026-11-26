@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interview_Evaluation_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+      ISPICKVAL( Status__c , &quot;Realise&quot;) ,
+      ISPICKVAL( Result__c , &quot;&quot;)   
+)</errorConditionFormula>
+    <errorDisplayField>Result__c</errorDisplayField>
+    <errorMessage>Veuillez renseigner l&apos;évaluation de l&apos;entretien.</errorMessage>
+</ValidationRule>

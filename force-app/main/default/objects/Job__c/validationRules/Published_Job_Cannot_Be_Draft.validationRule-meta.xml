@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Published_Job_Cannot_Be_Draft</fullName>
+    <active>true</active>
+    <description>Empêche de conserver le statut Brouillon lorsque la date de publication est antérieure à aujourd&apos;hui</description>
+    <errorConditionFormula>AND(
+      NOT( ISBLANK( Open_Date__c ) ) ,
+      Open_Date__c  &lt;  TODAY() ,
+      ISPICKVAL( Status__c , &quot;Brouillon&quot;) 
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Un poste déjà publié ne peut pas avoir le statut Brouillon.</errorMessage>
+</ValidationRule>

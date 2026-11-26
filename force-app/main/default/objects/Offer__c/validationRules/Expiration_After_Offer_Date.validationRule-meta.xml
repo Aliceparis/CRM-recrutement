@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expiration_After_Offer_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>Expiration_Date__c   &lt;  Offer_Date__c</errorConditionFormula>
+    <errorDisplayField>Expiration_Date__c</errorDisplayField>
+    <errorMessage>La date d&apos;expiration ne peut pas être antérieure à la date d&apos;émission.</errorMessage>
+</ValidationRule>

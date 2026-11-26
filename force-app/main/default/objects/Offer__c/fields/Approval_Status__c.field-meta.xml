@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approval_Status__c</fullName>
+    <description>status of offer approved by manager</description>
+    <label>Statut de l&apos;approval</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Brouillon</fullName>
+                <default>false</default>
+                <label>Brouillon</label>
+            </value>
+            <value>
+                <fullName>En attente</fullName>
+                <default>false</default>
+                <label>En attente</label>
+            </value>
+            <value>
+                <fullName>Approvee</fullName>
+                <default>false</default>
+                <label>Approvee</label>
+            </value>
+            <value>
+                <fullName>Refusee</fullName>
+                <default>false</default>
+                <label>Refusee</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

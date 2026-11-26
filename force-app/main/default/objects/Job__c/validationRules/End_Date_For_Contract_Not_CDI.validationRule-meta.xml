@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Date_For_Contract_Not_CDI</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ NOT( ISPICKVAL( Employement_Type__c , &quot;CDI&quot;) ) ,
+ ISBLANK( Close_Date__c ) 
+)</errorConditionFormula>
+    <errorDisplayField>Close_Date__c</errorDisplayField>
+    <errorMessage>Il faut une date pour les contrats hors CDI</errorMessage>
+</ValidationRule>
