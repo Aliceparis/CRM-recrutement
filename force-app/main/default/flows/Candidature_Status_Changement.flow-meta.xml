@@ -156,9 +156,48 @@ Apres les etudes de votre dossier, malheureusement votre candidature n&apos;est 
         </connector>
     </assignments>
     <assignments>
+        <name>Assignment_10</name>
+        <label>Assignment 10</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Copy_3_of_Get_Task_of_candidat.Description</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>EntretienDescriptionTask</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Copy_3_of_Get_Task_of_candidat.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>In Progress</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Candidature_Task_Completed</name>
+        <label>Candidature Task Completed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Copy_1_of_Get_Task_of_candidat.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Completed</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Status_Entretien</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
         <description>update the raison refus</description>
-        <name>Complete_Raison_Task</name>
-        <label>Complete Raison Task</label>
+        <name>Complete_Raison_Required_Task</name>
+        <label>Complete Raison Required Task</label>
         <locationX>0</locationX>
         <locationY>0</locationY>
         <assignmentItems>
@@ -216,22 +255,6 @@ Apres les etudes de votre dossier, malheureusement votre candidature n&apos;est 
         </assignmentItems>
         <connector>
             <targetReference>Copy_1_of_Get_Task_of_candidat</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Task_Completed</name>
-        <label>Task Completed</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>Copy_1_of_Get_Task_of_candidat.Status</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <stringValue>Completed</stringValue>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Update_Status_Entretien</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -377,7 +400,7 @@ Apres les etudes de votre dossier, malheureusement votre candidature n&apos;est 
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>END_ELEMENT_1</targetReference>
+                <targetReference>Copy_3_of_Get_Task_of_candidat</targetReference>
             </connector>
             <label>Status Entretien</label>
         </rules>
@@ -418,7 +441,7 @@ Apres les etudes de votre dossier, malheureusement votre candidature n&apos;est 
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>Complete_Raison_Task</targetReference>
+            <targetReference>Complete_Raison_Required_Task</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Raison Refus Required</defaultConnectorLabel>
         <rules>
@@ -432,7 +455,7 @@ Apres les etudes de votre dossier, malheureusement votre candidature n&apos;est 
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Task_Completed</targetReference>
+                <targetReference>Candidature_Task_Completed</targetReference>
             </connector>
             <label>Raison Refus Completed</label>
         </rules>
@@ -636,6 +659,28 @@ ISBLANK({!$Record.Job__r.User__c}),
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
+        <description>get the task of candidat, to update later</description>
+        <name>Copy_3_of_Get_Task_of_candidat</name>
+        <label>Copy 3 of Get Task of candidat</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assignment_10</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OwnerId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Candidate__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <name>Get_Poste_Record</name>
         <label>Get Poste Record</label>
         <locationX>0</locationX>
@@ -717,7 +762,7 @@ ISBLANK({!$Record.Job__r.User__c}),
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
     </start>
-    <status>Draft</status>
+    <status>Active</status>
     <textTemplates>
         <name>CheckStatusPoste</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>
@@ -737,6 +782,11 @@ ISBLANK({!$Record.Job__r.User__c}),
         <name>ConfirmationEmailSuject</name>
         <isViewedAsPlainText>false</isViewedAsPlainText>
         <text>&lt;p&gt;Accusé de réception&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EntretienDescriptionTask</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Entretien a realiser &lt;/p&gt;</text>
     </textTemplates>
     <textTemplates>
         <name>RefuseEmailSuject</name>
