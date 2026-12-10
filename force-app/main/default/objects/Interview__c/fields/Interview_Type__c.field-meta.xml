@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interview_Type__c</fullName>
+    <label>Type d&apos;entretien</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>RH</fullName>
+                <default>false</default>
+                <label>RH</label>
+            </value>
+            <value>
+                <fullName>Entretien Technique</fullName>
+                <default>false</default>
+                <label>Entretien Technique</label>
+            </value>
+            <value>
+                <fullName>Entretien avec le manager</fullName>
+                <default>false</default>
+                <label>Entretien avec le manager</label>
+            </value>
+            <value>
+                <fullName>Entretien final</fullName>
+                <default>false</default>
+                <label>Entretien final</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

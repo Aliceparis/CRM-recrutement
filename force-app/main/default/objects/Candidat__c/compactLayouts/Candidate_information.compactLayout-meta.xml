@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Candidate_information</fullName>
+    <fields>Name</fields>
+    <fields>Phone__c</fields>
+    <fields>LinkedIn_URL__c</fields>
+    <fields>Email__c</fields>
+    <label>Candidate information</label>
+</CompactLayout>

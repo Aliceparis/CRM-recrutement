@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Offer_Resume</fullName>
+    <fields>Application__c</fields>
+    <fields>Name</fields>
+    <fields>Proposed_Salary__c</fields>
+    <fields>Offer_Date__c</fields>
+    <label>Offre information</label>
+</CompactLayout>
